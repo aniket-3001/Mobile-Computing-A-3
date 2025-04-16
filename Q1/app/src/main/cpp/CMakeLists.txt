@@ -7,7 +7,6 @@ project(matrixcalculator)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-# Add Eigen library (if you have an 'eigen' folder inside this same directory)
 include_directories(${CMAKE_CURRENT_SOURCE_DIR}/eigen)
 
 add_library(

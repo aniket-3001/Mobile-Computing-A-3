@@ -1,5 +1,6 @@
 package com.example.matrixcalculator
 
+import android.annotation.SuppressLint
 import android.os.Bundle
 import android.view.Gravity
 import android.widget.*
@@ -194,6 +195,7 @@ class MainActivity : AppCompatActivity() {
         return out
     }
 
+    @SuppressLint("DefaultLocale")
     private fun displayResult(data: DoubleArray) {
         llResult.removeAllViews()
 
