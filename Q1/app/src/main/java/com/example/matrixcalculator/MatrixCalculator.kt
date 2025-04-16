@@ -2,6 +2,7 @@ package com.example.matrixcalculator
 
 class MatrixCalculator {
     init {
+        // Make sure this matches the name you set in CMakeLists
         System.loadLibrary("matrixcalculator")
     }
 
@@ -26,4 +27,4 @@ class MatrixCalculator {
         cols1: Int,
         cols2: Int
     ): DoubleArray
-} 
+}
