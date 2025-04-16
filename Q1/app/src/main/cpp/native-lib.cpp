@@ -1,7 +1,7 @@
 #include <jni.h>
 #include <string>
 
-extern "C" JNIEXPORT jstring JNICALL
+extern "C" [[maybe_unused]] JNIEXPORT jstring JNICALL
 Java_com_example_matrixcalculator_MainActivity_stringFromJNI(
         JNIEnv* env,
         jobject /* this */) {

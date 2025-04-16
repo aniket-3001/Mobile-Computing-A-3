@@ -7,7 +7,7 @@ using namespace Eigen;
 
 extern "C" {
 
-JNIEXPORT jdoubleArray JNICALL
+[[maybe_unused]] JNIEXPORT jdoubleArray JNICALL
 Java_com_example_matrixcalculator_MatrixCalculator_addMatrices(
         JNIEnv *env,
         jobject /* this */,
@@ -33,7 +33,7 @@ Java_com_example_matrixcalculator_MatrixCalculator_addMatrices(
     return resultArray;
 }
 
-JNIEXPORT jdoubleArray JNICALL
+[[maybe_unused]] JNIEXPORT jdoubleArray JNICALL
 Java_com_example_matrixcalculator_MatrixCalculator_subtractMatrices(
         JNIEnv *env,
         jobject /* this */,
@@ -59,7 +59,7 @@ Java_com_example_matrixcalculator_MatrixCalculator_subtractMatrices(
     return resultArray;
 }
 
-JNIEXPORT jdoubleArray JNICALL
+[[maybe_unused]] JNIEXPORT jdoubleArray JNICALL
 Java_com_example_matrixcalculator_MatrixCalculator_multiplyMatrices(
         JNIEnv *env,
         jobject /* this */,

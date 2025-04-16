@@ -27,6 +27,9 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
+        // Hide the action bar
+        supportActionBar?.hide()
+
         // Inflate the updated layout WITHOUT the top bar
         setContentView(R.layout.activity_main)
 
@@ -205,7 +208,6 @@ class MainActivity : AppCompatActivity() {
             else -> Pair(m1Rows, m1Cols) // same shape for add/sub
         }
 
-        var idx = 0
         for (r in 0 until resRows) {
             val rowLayout = LinearLayout(this).apply {
                 orientation = LinearLayout.HORIZONTAL
@@ -214,14 +216,16 @@ class MainActivity : AppCompatActivity() {
                     LinearLayout.LayoutParams.WRAP_CONTENT
                 )
             }
+
             for (c in 0 until resCols) {
                 val tv = TextView(this).apply {
                     layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
                     gravity = Gravity.CENTER
-                    text = String.format("%.2f", data[idx++])
+                    text = String.format("%.2f", data[r * resCols + c])
                 }
                 rowLayout.addView(tv)
             }
+
             llResult.addView(rowLayout)
         }
     }
