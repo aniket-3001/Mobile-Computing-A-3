@@ -21,3 +21,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "Matrix Calculator"
 include(":app")
+ 
