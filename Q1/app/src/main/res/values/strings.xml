@@ -1,3 +1,17 @@
 <resources>
     <string name="app_name">Matrix Calculator</string>
+    <string name="matrix_1_dimensions">Matrix 1 Dimensions</string>
+    <string name="matrix_2_dimensions">Matrix 2 Dimensions</string>
+    <string name="result">Result</string>
+    <string name="calculate">Calculate</string>
+    <string name="set_dimensions">Set Dimensions</string>
+    <string name="cols_m1">Cols (M1)</string>
+    <string name="rows_m1">Rows (M1)</string>
+    <string name="cols_m2">Cols (M2)</string>
+    <string name="rows_m2">Rows (M2)</string>
+    <string name="add">Add</string>
+    <string name="subtract">Subtract</string>
+    <string name="multiply">Multiply</string>
+    <string name="matrix_1">Matrix 1</string>
+    <string name="matrix_2">Matrix 2</string>
 </resources>
