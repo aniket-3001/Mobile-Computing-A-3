@@ -19,6 +19,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "AP Tracker"
+rootProject.name = "WiFi Signal Strength"
 include(":app")
  

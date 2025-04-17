@@ -17,20 +17,18 @@ fun WiFiScannerScreen(
     snackbarHost: SnackbarHostState,
     onLocationSelected: (String) -> Unit,
     onStartClick: () -> Unit,
-    onStopClick: () -> Unit
+    onStopClick: () -> Unit,
+    showMatrixEnabled: Boolean,
+    onShowMatrix: () -> Unit
 ) {
     Scaffold(snackbarHost = { SnackbarHost(snackbarHost) }) { inner ->
         Column(
-            modifier = Modifier
+            Modifier
                 .padding(inner)
                 .padding(16.dp)
                 .fillMaxSize()
         ) {
-            Text(
-                "WiFi Signal Strength Logger",
-                style = MaterialTheme.typography.headlineSmall
-            )
-
+            Text("WiFi Signal Strength Logger", style = MaterialTheme.typography.headlineSmall)
             Spacer(Modifier.height(12.dp))
 
             /* ---------- location dropdown ---------- */
@@ -42,10 +40,7 @@ fun WiFiScannerScreen(
                 label = { Text("Location") },
                 trailingIcon = {
                     IconButton(onClick = { expanded = true }) {
-                        Icon(
-                            imageVector = Icons.Default.ArrowDropDown,
-                            contentDescription = "Select location"
-                        )
+                        Icon(Icons.Default.ArrowDropDown, null)
                     }
                 },
                 modifier = Modifier.fillMaxWidth()
@@ -64,8 +59,7 @@ fun WiFiScannerScreen(
 
             Spacer(Modifier.height(16.dp))
 
-            /* ---------- start / stop buttons ---------- */
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
+            Row(Modifier.fillMaxWidth(), Arrangement.SpaceEvenly) {
                 Button(
                     onClick = onStartClick,
                     enabled = !state.isScanning,
@@ -91,6 +85,15 @@ fun WiFiScannerScreen(
                     .verticalScroll(rememberScrollState())
                     .weight(1f)
             )
+
+            Spacer(Modifier.height(8.dp))
+
+            /* ---------- show matrix button ---------- */
+            Button(
+                onClick = onShowMatrix,
+                enabled = showMatrixEnabled,
+                modifier = Modifier.fillMaxWidth()
+            ) { Text("Display Matrix") }
         }
     }
 }

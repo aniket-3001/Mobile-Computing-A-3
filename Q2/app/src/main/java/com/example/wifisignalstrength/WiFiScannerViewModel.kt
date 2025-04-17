@@ -13,8 +13,9 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
-private const val SCAN_INTERVAL = 1_000L      // 1 s
+private const val SCAN_INTERVAL = 1_000L
 private const val MAX_SCANS = 100
+private const val DUMMY_RSSI = -100     // shown for missing samples
 
 data class UiState(
     val locations: List<String> = listOf("Location 1", "Location 2", "Location 3"),
@@ -26,20 +27,19 @@ data class UiState(
 
 class WiFiScannerViewModel(private val ctx: Context) : ViewModel() {
 
-    private val wifi = ctx.applicationContext.getSystemService(Context.WIFI_SERVICE) as WifiManager
+    private val wifi =
+        ctx.applicationContext.getSystemService(Context.WIFI_SERVICE) as WifiManager
+
     private val _state = MutableStateFlow(UiState())
     val state = _state.asStateFlow()
 
-    /*  location → collected scan averages  */
     private val data: MutableMap<String, MutableList<Int>> = mutableMapOf()
 
-    /* ------------------------------------------------------ */
-    /*                      public API                        */
-    /* ------------------------------------------------------ */
+    /* ---------- public helpers ---------- */
 
     fun hasLocationPermission(): Boolean =
-        REQUIRED_PERMISSIONS.all { perm ->
-            ContextCompat.checkSelfPermission(ctx, perm) == PackageManager.PERMISSION_GRANTED
+        REQUIRED_PERMS.all {
+            ContextCompat.checkSelfPermission(ctx, it) == PackageManager.PERMISSION_GRANTED
         }
 
     fun selectLocation(loc: String) {
@@ -54,7 +54,7 @@ class WiFiScannerViewModel(private val ctx: Context) : ViewModel() {
         _state.value = _state.value.copy(isScanning = true, status = "Status: Scanning at $loc")
         viewModelScope.launch {
             while (_state.value.isScanning) {
-                wifi.startScan()      // trigger scan
+                wifi.startScan()
                 delay(SCAN_INTERVAL)
             }
         }
@@ -66,9 +66,22 @@ class WiFiScannerViewModel(private val ctx: Context) : ViewModel() {
         _state.value = _state.value.copy(resultsText = buildResultString())
     }
 
-    /* ------------------------------------------------------ */
-    /*                  receiver registration                 */
-    /* ------------------------------------------------------ */
+    fun hasAnyData(): Boolean = data.values.any { it.isNotEmpty() }
+
+    /* ---------- matrix builder ---------- */
+
+    /** Returns a 100×3 matrix (rows = samples, cols = locations). */
+    fun getMatrix(): List<List<Int>> {
+        val locs = _state.value.locations
+        return List(MAX_SCANS) { row ->
+            List(locs.size) { col ->
+                val list = data[locs[col]] ?: emptyList()
+                if (row < list.size) list[row] else DUMMY_RSSI
+            }
+        }
+    }
+
+    /* ---------- broadcast receiver ---------- */
 
     private val receiver = object : BroadcastReceiver() {
         override fun onReceive(c: Context?, intent: Intent?) {
@@ -76,7 +89,6 @@ class WiFiScannerViewModel(private val ctx: Context) : ViewModel() {
             val loc = _state.value.selectedLocation
             val avg = wifi.scanResults.toAverage() ?: return
             data[loc]!!.add(avg)
-
             if (data[loc]!!.size >= MAX_SCANS) stopScanning()
         }
     }
@@ -90,31 +102,26 @@ class WiFiScannerViewModel(private val ctx: Context) : ViewModel() {
         super.onCleared()
     }
 
-    /* ------------------------------------------------------ */
-    /*                     helpers                             */
-    /* ------------------------------------------------------ */
+    /* ---------- helpers ---------- */
 
     private fun List<ScanResult>.toAverage(): Int? =
         if (isEmpty()) null else sumOf { it.level } / size
 
     private fun buildResultString(): String = buildString {
-        data.forEach { (loc, scans) ->
+        data.forEach { (loc, arr) ->
             appendLine("$loc:")
-            if (scans.isNotEmpty()) {
-                val min = scans.minOrNull()!!
-                val max = scans.maxOrNull()!!
-                val avg = scans.average()
-                appendLine("  Samples: ${scans.size}")
-                appendLine("  Min RSSI: $min dBm")
-                appendLine("  Max RSSI: $max dBm")
-                appendLine("  Avg RSSI: %.2f dBm".format(avg))
+            if (arr.isNotEmpty()) {
+                appendLine("  Samples: ${arr.size}")
+                appendLine("  Min RSSI: ${arr.minOrNull()} dBm")
+                appendLine("  Max RSSI: ${arr.maxOrNull()} dBm")
+                appendLine("  Avg RSSI: %.2f dBm".format(arr.average()))
             } else appendLine("  — no data —")
             appendLine()
         }
     }
 
     companion object {
-        private val REQUIRED_PERMISSIONS = arrayOf(
+        private val REQUIRED_PERMS = arrayOf(
             Manifest.permission.ACCESS_FINE_LOCATION,
             Manifest.permission.ACCESS_COARSE_LOCATION
         )
