@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/scrollView"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -12,7 +11,8 @@
         android:orientation="vertical"
         android:padding="16dp">
 
-        <!-- Matrix 1 Dimensions -->
+        <!--  ────── Dimension inputs (unchanged) ──────  -->
+        <!-- Matrix‑1 -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -49,7 +49,7 @@
                 android:textColor="#004D40" />
         </LinearLayout>
 
-        <!-- Matrix 2 Dimensions -->
+        <!-- Matrix‑2 -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -86,7 +86,7 @@
                 android:textColor="#004D40" />
         </LinearLayout>
 
-        <!-- Operations -->
+        <!--  ────── Operation selector (Add/Sub/Mul/Div) ──────  -->
         <RadioGroup
             android:id="@+id/rgOperations"
             android:layout_width="match_parent"
@@ -107,7 +107,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="Subtract"
+                android:text="Sub"
                 android:textColor="#004D40" />
 
             <RadioButton
@@ -115,11 +115,19 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="Multiply"
+                android:text="Mul"
+                android:textColor="#004D40" />
+
+            <RadioButton
+                android:id="@+id/rbDivide"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Div"
                 android:textColor="#004D40" />
         </RadioGroup>
 
-        <!-- Set Dimensions -->
+        <!--  ────── Buttons & containers (unchanged) ──────  -->
         <Button
             android:id="@+id/btnSetDimensions"
             android:layout_width="match_parent"
@@ -129,7 +137,7 @@
             android:backgroundTint="#00838F"
             android:textColor="#FFFFFF" />
 
-        <!-- Matrix 1 Inputs -->
+        <!-- Matrix‑1 input fields -->
         <TextView
             android:id="@+id/tvMatrix1Label"
             android:layout_width="wrap_content"
@@ -147,7 +155,7 @@
             android:orientation="vertical"
             android:layout_marginTop="4dp" />
 
-        <!-- Matrix 2 Inputs -->
+        <!-- Matrix‑2 input fields -->
         <TextView
             android:id="@+id/tvMatrix2Label"
             android:layout_width="wrap_content"
@@ -165,7 +173,6 @@
             android:orientation="vertical"
             android:layout_marginTop="4dp" />
 
-        <!-- Calculate -->
         <Button
             android:id="@+id/btnCalculate"
             android:layout_width="match_parent"
