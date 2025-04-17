@@ -3,23 +3,24 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/scrollView"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="#E0F7FA">
 
-    <!-- Top-level container to hold all elements -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:padding="16dp">
 
-        <!-- SECTION: Matrix 1 dimension inputs -->
+        <!-- Matrix 1 Dimensions -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Matrix 1 Dimensions"
             android:textSize="18sp"
             android:textStyle="bold"
-            android:layout_marginTop="8dp"/>
+            android:textColor="#006064"
+            android:layout_marginTop="8dp" />
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -33,7 +34,9 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:hint="Rows (M1)"
-                android:inputType="number" />
+                android:inputType="number"
+                android:backgroundTint="#4DD0E1"
+                android:textColor="#004D40" />
 
             <EditText
                 android:id="@+id/etM1Cols"
@@ -41,17 +44,20 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:hint="Cols (M1)"
-                android:inputType="number" />
+                android:inputType="number"
+                android:backgroundTint="#4DD0E1"
+                android:textColor="#004D40" />
         </LinearLayout>
 
-        <!-- SECTION: Matrix 2 dimension inputs -->
+        <!-- Matrix 2 Dimensions -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Matrix 2 Dimensions"
             android:textSize="18sp"
             android:textStyle="bold"
-            android:layout_marginTop="12dp"/>
+            android:textColor="#006064"
+            android:layout_marginTop="12dp" />
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -65,7 +71,9 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:hint="Rows (M2)"
-                android:inputType="number" />
+                android:inputType="number"
+                android:backgroundTint="#4DD0E1"
+                android:textColor="#004D40" />
 
             <EditText
                 android:id="@+id/etM2Cols"
@@ -73,10 +81,12 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:hint="Cols (M2)"
-                android:inputType="number" />
+                android:inputType="number"
+                android:backgroundTint="#4DD0E1"
+                android:textColor="#004D40" />
         </LinearLayout>
 
-        <!-- SECTION: Operation RadioGroup -->
+        <!-- Operations -->
         <RadioGroup
             android:id="@+id/rgOperations"
             android:layout_width="match_parent"
@@ -89,32 +99,37 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="Add" />
+                android:text="Add"
+                android:textColor="#004D40" />
 
             <RadioButton
                 android:id="@+id/rbSubtract"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="Subtract" />
+                android:text="Subtract"
+                android:textColor="#004D40" />
 
             <RadioButton
                 android:id="@+id/rbMultiply"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="Multiply" />
+                android:text="Multiply"
+                android:textColor="#004D40" />
         </RadioGroup>
 
-        <!-- SECTION: Set Dimensions Button -->
+        <!-- Set Dimensions -->
         <Button
             android:id="@+id/btnSetDimensions"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Set Dimensions"
-            android:layout_marginTop="12dp" />
+            android:layout_marginTop="12dp"
+            android:backgroundTint="#00838F"
+            android:textColor="#FFFFFF" />
 
-        <!-- SECTION: Matrix 1 data fields (created dynamically in code) -->
+        <!-- Matrix 1 Inputs -->
         <TextView
             android:id="@+id/tvMatrix1Label"
             android:layout_width="wrap_content"
@@ -122,7 +137,8 @@
             android:text="Matrix 1"
             android:textSize="18sp"
             android:textStyle="bold"
-            android:layout_marginTop="16dp"/>
+            android:textColor="#006064"
+            android:layout_marginTop="16dp" />
 
         <LinearLayout
             android:id="@+id/llMatrix1"
@@ -131,7 +147,7 @@
             android:orientation="vertical"
             android:layout_marginTop="4dp" />
 
-        <!-- SECTION: Matrix 2 data fields (created dynamically in code) -->
+        <!-- Matrix 2 Inputs -->
         <TextView
             android:id="@+id/tvMatrix2Label"
             android:layout_width="wrap_content"
@@ -139,7 +155,8 @@
             android:text="Matrix 2"
             android:textSize="18sp"
             android:textStyle="bold"
-            android:layout_marginTop="16dp"/>
+            android:textColor="#006064"
+            android:layout_marginTop="16dp" />
 
         <LinearLayout
             android:id="@+id/llMatrix2"
@@ -148,22 +165,25 @@
             android:orientation="vertical"
             android:layout_marginTop="4dp" />
 
-        <!-- SECTION: Calculate Button -->
+        <!-- Calculate -->
         <Button
             android:id="@+id/btnCalculate"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:text="Calculate"
             android:layout_marginTop="16dp"
-            android:text="Calculate" />
+            android:backgroundTint="#00838F"
+            android:textColor="#FFFFFF" />
 
-        <!-- SECTION: Result -->
+        <!-- Result -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
             android:text="Result"
             android:textSize="18sp"
-            android:textStyle="bold" />
+            android:textStyle="bold"
+            android:textColor="#006064"
+            android:layout_marginTop="16dp" />
 
         <LinearLayout
             android:id="@+id/llResult"
