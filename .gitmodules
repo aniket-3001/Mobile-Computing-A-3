@@ -1,0 +1,3 @@
+[submodule "Q1/app/src/main/cpp/eigen"]
+	path = Q1/app/src/main/cpp/eigen
+	url = https://gitlab.com/libeigen/eigen.git
