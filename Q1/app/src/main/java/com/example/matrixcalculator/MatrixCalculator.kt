@@ -2,7 +2,6 @@ package com.example.matrixcalculator
 
 object MatrixCalculator {
     init {
-        // Make sure this matches the name in your CMakeLists (add_library(matrixcalculator …))
         System.loadLibrary("matrixcalculator")
     }
 
